@@ -1,8 +1,17 @@
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 # Create MCP Server
-mcp = FastMCP("Math-Server")
+mcp = FastMCP(
+    "Math-Server",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "harsh-calculator-mcp-server.fastmcp.app:*"
+        ]
+    )
+)
 
 
 # 1. Addition
